@@ -90,9 +90,14 @@ VALID和SAME
 
 TensorFlow卷积示例概述了SAME和VALID之间的区别：
 对于SAME填充，输出高度和宽度计算为：
+
+----
 out_height = ceil(float(in_height) / float(strides[1]))
 out_width = ceil(float(in_width) / float(strides[2]))
-
+----
 对于VALID填充，输出高度和宽度计算为：
+
+----
 out_height = ceil(float(in_height - filter_height + 1) / float(strides[1]))
 out_width = ceil(float(in_width - filter_width + 1) / float(strides[2]))
+----
