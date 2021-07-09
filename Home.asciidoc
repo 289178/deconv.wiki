@@ -81,3 +81,18 @@ Welcome to the deconv wiki!
 ----
 
 https://zhuanlan.zhihu.com/p/327784795
+
+VALID和SAME
+"VALID" = without padding:
+"SAME" = with zero padding:
+“VALID”仅删除最右侧的列（或最底部的行）。
+“SAME”尝试均匀地左右填充，但如果要添加的列数量是奇数，它将向右添加额外的列，就像本例中的情况一样（相同的逻辑垂直适用：底部可能有一行额外的零）。
+
+TensorFlow卷积示例概述了SAME和VALID之间的区别：
+对于SAME填充，输出高度和宽度计算为：
+out_height = ceil(float(in_height) / float(strides[1]))
+out_width = ceil(float(in_width) / float(strides[2]))
+
+对于VALID填充，输出高度和宽度计算为：
+out_height = ceil(float(in_height - filter_height + 1) / float(strides[1]))
+out_width = ceil(float(in_width - filter_width + 1) / float(strides[2]))
