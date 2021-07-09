@@ -68,6 +68,7 @@ Welcome to the deconv wiki!
 7	-8	8	-9	9
 
 ----
+以上结果可以看成是4个通道的feature map，最后进行depth2space得 
 
 ----
 1	0	3	0	5	0
@@ -78,5 +79,5 @@ Welcome to the deconv wiki!
 -7	7	-8	8	-9	9
 
 ----
-以上结果可以看成是4个通道的feature map，最后进行depth2space得： [公式] 。
+
 https://zhuanlan.zhihu.com/p/327784795
