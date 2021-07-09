@@ -9,9 +9,9 @@ Welcome to the deconv wiki!
 ----
 旋转后变为
 ----
-8 7 6
++8 7 6
 5 4 3
-2 1 0
+2 1 0+
 ----
 
 然后再将每一个反卷积核拆成Sd*Sd个小卷积核，然后用这些小卷积核对input feature map做stride = 1的正向卷积，最后通过depth2space将Co方向的pixel重排到二维平面上。
