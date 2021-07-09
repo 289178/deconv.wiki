@@ -45,8 +45,8 @@ Welcome to the deconv wiki!
 ----
 接着用这些正向卷积核对input feature map做正向卷积，得到4个output feature map，再用depth2space将Co方向的数据重排到二维平面上。
 回到我们的例子，deconv kernel拆成4个kernel=2的小卷积核：
-
-[公式] ， [公式] ， [公式] ， [公式] ，
+0	0		0	-1		0	0		0	0
+1	1		0	0		0	-1		0	1
 
 对input的左列和上行进行1次padding： [公式] ，
 
