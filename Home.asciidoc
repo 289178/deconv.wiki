@@ -9,9 +9,9 @@ Welcome to the deconv wiki!
 ----
 旋转后变为
 ----
-+8 7 6
+8 7 6
 5 4 3
-2 1 0+
+2 1 0
 ----
 
 然后再将每一个反卷积核拆成Sd*Sd个小卷积核，然后用这些小卷积核对input feature map做stride = 1的正向卷积，最后通过depth2space将Co方向的pixel重排到二维平面上。
@@ -31,4 +31,24 @@ Welcome to the deconv wiki!
 -1 7
 -1 1
 ----
+----
+-1 -1
+5 3
+----
+----
+-1 -1
+-1 4
+----
+接着用这些正向卷积核对input feature map做正向卷积，得到4个output feature map，再用depth2space将Co方向的数据重排到二维平面上。
+回到我们的例子，deconv kernel拆成4个kernel=2的小卷积核：
 
+[公式] ， [公式] ， [公式] ， [公式] ，
+
+对input的左列和上行进行1次padding： [公式] ，
+
+用每个小卷积核对上面padding过的input进行stride=1的正向卷积得：
+
+[公式] , [公式] , [公式] , [公式] ,
+
+以上结果可以看成是4个通道的feature map，最后进行depth2space得： [公式] 。
+https://zhuanlan.zhihu.com/p/327784795
